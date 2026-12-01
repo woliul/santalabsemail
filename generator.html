@@ -151,19 +151,19 @@
     <script type="text/html" id="template"><div><br></div>
 <table width="600" cellpadding="0" cellspacing="0" border="0"
     background="{{background}}"
-    style="width: 100%; max-width: 600px; height: 150px; background-image: url('{{background}}'); background-size: 100% 100%; background-position: right center; background-repeat: no-repeat; border-radius: 10px; border-collapse: collapse; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #FFFFFF;">
+    style="width: 100%; max-width: 600px; height: 150px; height: min(150px, calc((100vw - 32px) * 0.25)); background-image: url('{{background}}'); background-size: cover; background-position: right center; background-repeat: no-repeat; border-radius: 10px; border-collapse: collapse; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #FFFFFF;">
     <tr>
-        <td valign="top" style="padding: 22px 24px; height: 106px;">
+        <td valign="top" style="padding: 22px 24px; padding: min(22px, calc((100vw - 32px) * 0.03667)) min(24px, calc((100vw - 32px) * 0.04)); height: 106px; height: min(106px, calc((100vw - 32px) * 0.17667));">
             <!-- Top-Left: Name & Title -->
             <table width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
                 <tr>
                     <td valign="top" align="left">
                         <div
-                            style="font-size: 16px; font-weight: 700; color: #FFFFFF; line-height: 1.25; letter-spacing: -0.01em; margin: 0;">
+                            style="font-size: 16px; font-size: min(16px, calc((100vw - 32px) * 0.02667)); font-weight: 700; color: #FFFFFF; line-height: 1.25; letter-spacing: -0.01em; margin: 0;">
                             {{name}}
                         </div>
                         <div
-                            style="font-size: 13px; font-weight: 400; color: #FFFFFF; line-height: 1.35; margin-top: 2px;">
+                            style="font-size: 13px; font-size: min(13px, calc((100vw - 32px) * 0.02167)); font-weight: 400; color: #FFFFFF; line-height: 1.35; margin-top: 2px;">
                             {{designation}}
                         </div>
                     </td>
@@ -171,12 +171,12 @@
             </table>
 
             <!-- Spacer Pushing Contact Rows to Bottom-Left -->
-            <div style="height: 36px; line-height: 36px; font-size: 1px;">&nbsp;</div>
+            <div style="height: 36px; line-height: 36px; height: min(36px, calc((100vw - 32px) * 0.06)); line-height: min(36px, calc((100vw - 32px) * 0.06)); font-size: 1px;">&nbsp;</div>
 
             <!-- Bottom-Left: Clickable Contact Details -->
             <table width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
                 <tr>
-                    <td valign="bottom" align="left" style="font-size: 12.5px; line-height: 1.45; color: #FFFFFF;">
+                    <td valign="bottom" align="left" style="font-size: 12.5px; font-size: min(12.5px, calc((100vw - 32px) * 0.02083)); line-height: 1.45; color: #FFFFFF;">
                         <div>
                             <a href="mailto:{{email}}"
                                 style="color: #FFFFFF; text-decoration: none;">{{email}}</a>
