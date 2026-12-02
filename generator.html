@@ -10,6 +10,9 @@
         }
 
         body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
             margin: 0;
             padding: clamp(16px, 4vw, 40px);
             background: #F4F5F7;
@@ -23,8 +26,68 @@
             gap: 24px;
             align-items: stretch;
             justify-content: center;
+            width: 100%;
+            max-width: 1004px;
+            margin: auto;
+        }
+
+        header,
+        footer {
+            width: 100%;
             max-width: 1004px;
             margin: 0 auto;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            min-height: 56px;
+            margin-bottom: 24px;
+            padding: 8px 20px;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #E00003, #8F0007);
+            color: #FFFFFF;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+        }
+
+        .logo {
+            flex: none;
+            height: 26px;
+            width: auto;
+        }
+
+        h1 {
+            min-width: 0;
+            margin: 0;
+            padding-left: 14px;
+            border-left: 1px solid rgba(255, 255, 255, 0.35);
+            font-size: 15px;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        .version {
+            flex: none;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.18);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        footer {
+            margin-top: 24px;
+            color: #6B7280;
+            font-size: 12px;
+            text-align: center;
         }
 
         /* Phones and small tablets: the form first, the preview below it. */
@@ -44,6 +107,41 @@
             margin: 0 0 12px;
             font-size: 16px;
             font-weight: 600;
+            line-height: 28px;
+        }
+
+        .title-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 0 0 12px;
+        }
+
+        .title-row h2 {
+            margin: 0;
+        }
+
+        .reset {
+            height: 28px;
+            padding: 0 12px;
+            gap: 6px;
+            border: 1px solid #D1D5DB;
+            border-radius: 6px;
+            background: #FFFFFF;
+            color: #111827;
+            font: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .reset:hover {
+            background: #F9FAFB;
+        }
+
+        .reset:focus-visible {
+            outline: 2px solid #2563EB;
+            outline-offset: 2px;
         }
 
         form {
@@ -64,10 +162,48 @@
             font-weight: 600;
         }
 
+        .field {
+            position: relative;
+            display: block;
+        }
+
+        .field svg {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            width: 18px;
+            height: 18px;
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
+
+        button svg,
+        .field svg {
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .field svg {
+            stroke: #6B7280;
+        }
+
+        .field:focus-within svg {
+            stroke: #2563EB;
+        }
+
+        button svg {
+            flex: none;
+            width: 16px;
+            height: 16px;
+        }
+
         input {
             width: 100%;
             height: 40px;
-            padding: 0 12px;
+            padding: 0 12px 0 38px;
             border: 1px solid #D1D5DB;
             border-radius: 6px;
             background: #FFFFFF;
@@ -84,6 +220,10 @@
         }
 
         button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
             grid-column: 1 / -1;
             height: 42px;
             border: 0;
@@ -105,7 +245,6 @@
             display: block;
             width: 100%;
             flex: 1;
-            min-height: 526px;
             background: #FFFFFF;
             border: 1px solid #E5E7EB;
             border-radius: 10px;
@@ -114,44 +253,69 @@
 </head>
 
 <body>
+    <svg width="0" height="0" style="position: absolute;" aria-hidden="true"><symbol id="santalabs-logo" viewBox="0 0 228 51">
+<path d="M47.6691 31.6411H54.0717L50.8312 21.9984L47.6691 31.6411ZM54.3843 16.8452L63.4802 41.8306V42.1432H57.5854L55.5554 36.0921H46.1854L44.1944 42.1432H38.3775V41.8306L47.4738 16.8452H54.3843Z" fill="currentColor"/>
+<path d="M19.3118 30.0583C19.3118 30.0583 18.7141 29.2481 17.3154 29.1415C16.013 29.0423 14.616 30.6938 13.2411 30.8587C11.7112 31.0423 11.1623 29.5049 11.2512 29.4506C11.5943 29.8109 12.0121 30.022 12.5321 30.0288C12.5181 30.0148 12.0851 29.2918 11.7505 28.5729C11.4392 27.9044 11.2241 27.2359 11.2241 27.2359C9.4385 29.2582 8.84377 31.679 8.7046 33.0703L4.19486 30.834V13.9003C4.19486 13.9003 7.64262 13.458 11.2665 10.8306C14.706 8.33695 16.2135 5.29751 16.2135 5.29751C16.2135 5.29751 19.7559 8.20602 24.1704 9.40826C27.4983 10.3146 30.2894 10.4211 31.7068 10.3283C35.5959 10.0735 35.8134 7.1184 34.9925 5.96843C34.4308 5.18168 32.7533 4.01043 33.2803 1.8339C33.6279 0.398906 35.4999 -0.444333 36.8588 0.243923C38.6652 1.15887 38.5524 3.3193 38.5732 3.61517C38.6773 5.09782 37.6074 7.17261 35.7961 8.99936C35.488 9.31008 27.9534 16.8419 27.9534 16.8419C26.1748 13.8262 23.0019 11.9268 19.4511 12.0726C19.1624 12.0845 18.8833 12.1094 18.6141 12.1453C15.4981 12.5614 13.6921 14.4604 13.3461 14.8087C12.0953 16.0681 11.4431 17.5397 11.112 18.5858C11.042 18.814 11.1154 19.0619 11.2982 19.2152C11.4811 19.3686 11.738 19.3977 11.9505 19.2891C14.2344 18.1318 16.8302 17.647 18.8047 17.582C22.4812 17.4608 25.4264 18.8409 26.7208 19.5749C26.8346 19.6408 26.9773 19.6296 27.0794 19.5466C27.1815 19.4637 27.2217 19.3263 27.1805 19.2014C27.0717 18.8623 26.9357 18.4506 26.7883 18.0326C26.7676 17.9788 26.7921 17.9183 26.8443 17.894C26.8965 17.8698 26.9586 17.8901 26.9863 17.9405C27.2831 18.4601 27.6735 19.1342 28.1812 19.995C28.9595 21.3144 29.8879 22.8117 30.3834 23.6048C30.5685 23.9004 30.5777 24.2735 30.4075 24.5779C30.3692 24.6464 30.3321 24.724 30.2987 24.8109C30.2248 25.0034 30.1694 25.2417 30.1624 25.5292C30.1424 26.3607 30.7685 27.3121 31.9258 27.4314C33.4133 27.5848 34.3978 25.9396 33.7896 24.7275C33.4879 24.1261 32.9506 23.779 32.5762 23.6971C32.441 23.6676 32.2867 23.6543 32.1339 23.6506C32.0522 23.6448 31.987 23.5801 31.9807 23.4984C31.9744 23.4167 32.0289 23.3428 32.1088 23.3245C32.2471 23.2943 32.4032 23.2772 32.5758 23.2819C34.1519 23.3255 34.4744 24.8317 34.4779 25.1634L34.4716 42.3689C28.0764 43.3969 23.9623 48.1274 22.3973 50.967C22.3973 50.967 14.9986 44.532 4.6376 46.4619C3.79113 46.6195 2.95728 46.83 2.15101 47.0741C1.4185 47.2947 0.629809 46.9892 0.236976 46.3328C-0.155857 45.6763 -0.0523017 44.8369 0.488274 44.2956C4.84858 39.929 9.75694 35.0186 9.8343 34.9609C9.83179 35.0162 9.50883 36.7636 9.87818 38.215C10.2841 39.8104 11.5032 41.228 11.5032 41.228C11.2978 40.6119 11.4355 39.9008 11.8935 39.342C12.4267 41.7587 13.8098 43.3145 15.8546 44.1999C15.2586 43.7927 15.0944 43.1348 15.1577 42.3449C15.1577 42.3449 15.9971 42.4971 16.8567 43.1475C17.3522 43.5224 17.8544 44.063 18.2063 44.8354C18.7523 46.0337 18.6725 46.8229 18.665 46.9089C18.6842 46.903 20.1887 46.5472 21.3736 45.6006C22.8581 44.4145 23.4539 42.6055 23.4539 42.6055C23.4539 42.6055 23.5274 43.1338 23.5084 43.6291C23.4919 44.0592 23.3827 44.4648 23.3816 44.4722C23.552 44.3515 24.6843 43.7623 25.7609 42.2688C26.7328 40.9206 26.7811 39.3247 26.7811 39.3247C27.1813 39.8381 27.4352 40.6393 27.0127 41.4178C27.0127 41.4178 28.1242 40.147 28.5712 38.8047C29.2779 36.6828 28.8 34.9988 28.8 34.9988C28.8 34.9988 29.3422 35.3656 29.5497 35.94C29.7417 36.4712 29.6004 37.2133 29.6009 37.2145C29.6043 37.0343 30.5516 34.7998 29.6234 31.2679C29.0387 29.0434 27.2864 26.9998 27.3235 27.0866C26.8478 28.9294 26.5201 29.047 25.9675 30.0284C25.9675 30.0284 26.5483 29.9756 26.8987 29.7997C27.1535 29.6717 27.3724 29.4506 27.3724 29.4506C27.3724 29.4506 27.1657 30.8785 25.6191 30.8744C24.5154 30.8715 22.8156 29.486 22.255 29.2917C20.4684 28.6723 19.3118 30.0583 19.3118 30.0583ZM19.3118 31.5418C20.1847 32.3133 21.1886 32.8972 22.4762 33.0743C22.4762 33.0743 21.3175 34.4363 19.3118 34.4472C17.306 34.4581 16.1765 32.9955 16.1765 32.9955C17.459 32.8112 18.499 32.3202 19.3118 31.5418ZM28.5361 24.5422C28.7534 23.5069 27.7861 21.6274 26.4822 20.7686C25.0476 19.8237 22.1835 18.8555 19.2635 18.8542C15.0597 18.8524 9.76049 20.4321 9.81048 24.0516C9.8179 24.5881 10.3377 26.2857 11.0666 26.2632C11.0902 26.2418 10.9796 22.7432 19.3118 22.7947C24.2173 22.8251 27.6429 24.4412 27.1251 26.4444C27.528 26.233 28.2438 25.9349 28.5361 24.5422Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/>
+<path d="M89.2076 16.8453V42.1428H83.196L75.2424 30.3532C74.563 29.3125 73.9888 28.4081 73.5185 27.6396C73.0482 26.872 72.5914 26.0071 72.1471 25.0433V42.1428H66.7601V16.8453H72.6939L81.3524 29.8064C81.4567 29.9627 81.6914 30.3203 82.0574 30.8801C82.4228 31.4399 82.7558 31.9668 83.0559 32.4612C83.3564 32.9556 83.611 33.4375 83.8202 33.9059V16.8453H89.2076Z" fill="currentColor"/>
+<path d="M113.998 16.8453V21.569H105.956V42.1428H100.568V21.569H92.4871V16.8453H113.998Z" fill="currentColor"/>
+<path d="M120.713 31.6411H127.116L123.875 21.9984L120.713 31.6411ZM127.428 16.8452L136.524 41.8306V42.1432H130.629L128.599 36.0921H119.229L117.238 42.1432H111.422V41.8306L120.518 16.8452H127.428Z" fill="currentColor"/>
+<path d="M145.191 37.3804H156.825V42.143H139.803V16.8451H145.191V37.3804Z" fill="currentColor"/>
+<path d="M167.131 31.6411H173.534L170.293 21.9984L167.131 31.6411ZM173.847 16.8452L182.942 41.8306V42.1432H177.048L175.018 36.0921H165.648L163.657 42.1432H157.84V41.8306L166.936 16.8452H173.847Z" fill="currentColor"/>
+<path d="M199.048 36.8139C199.737 36.2286 200.081 35.4416 200.081 34.4523C200.081 33.4895 199.723 32.7215 199.007 32.1487C198.291 31.5764 197.204 31.2897 195.746 31.2897H191.609V37.6928H195.587C197.204 37.6928 198.358 37.3997 199.048 36.8139ZM191.609 21.2176V27.1128H194.727C197.62 27.1128 199.067 26.0851 199.067 24.0282C199.067 23.1177 198.743 22.4216 198.1 21.9397C197.455 21.4588 196.515 21.2176 195.279 21.2176H191.609ZM203.615 30.1776C204.356 30.7888 204.903 31.485 205.254 32.266C205.606 33.047 205.781 33.8666 205.781 34.7255C205.781 37.0941 204.948 38.9219 203.282 40.2103C201.617 41.4992 199.235 42.1429 196.138 42.1429H186.222V16.8454H195.475C197.478 16.8454 199.176 17.1251 200.569 17.6844C201.961 18.2442 203.009 19.0252 203.712 20.027C204.415 21.0288 204.766 22.2069 204.766 23.5597C204.766 24.6793 204.44 25.714 203.79 26.6634C203.139 27.6142 202.163 28.3363 200.862 28.8303C201.956 29.1169 202.873 29.5658 203.615 30.1776Z" fill="currentColor"/>
+<path d="M207.615 39.6446L210.114 35.7794C212.534 37.3155 214.902 38.083 217.219 38.083C218.703 38.083 219.867 37.8488 220.713 37.3804C221.558 36.9115 221.982 36.2089 221.982 35.272C221.982 34.6997 221.845 34.2248 221.572 33.8472C221.299 33.4702 220.817 33.1052 220.128 32.7541C219.438 32.4025 218.403 31.954 217.024 31.4068L216.126 31.0557C214.46 30.4054 213.12 29.7807 212.105 29.182C211.09 28.5837 210.283 27.8152 209.684 26.8783C209.085 25.9414 208.787 24.7574 208.787 23.3257C208.787 21.7386 209.242 20.4177 210.153 19.363C211.063 18.3088 212.234 17.5348 213.667 17.0404C215.098 16.546 216.62 16.2988 218.234 16.2988C219.692 16.2988 221.194 16.5395 222.743 17.0209C224.292 17.5028 225.769 18.2114 227.174 19.1483L224.652 22.9746C223.41 22.22 222.311 21.6736 221.353 21.3346C220.397 20.997 219.362 20.8272 218.25 20.8272C217.008 20.8272 216.07 21.0359 215.437 21.4519C214.803 21.8684 214.486 22.4282 214.486 23.1309C214.486 23.5733 214.615 23.9703 214.874 24.3214C215.133 24.673 215.598 25.0241 216.271 25.3756C216.944 25.7267 217.914 26.1362 219.182 26.6056L220.036 26.9177C221.692 27.5425 223.031 28.1278 224.053 28.6741C225.074 29.2209 225.935 30.0015 226.634 31.0162C227.333 32.032 227.682 33.3463 227.682 34.9594C227.682 36.6522 227.239 38.077 226.354 39.2342C225.469 40.3927 224.266 41.2586 222.743 41.8309C221.221 42.4028 219.496 42.6894 217.57 42.6894C213.667 42.6894 210.348 41.6746 207.615 39.6446Z" fill="currentColor"/>
+</symbol></svg>
+
+    <header>
+        <div class="brand">
+            <svg class="logo" viewBox="0 0 228 51" role="img" aria-label="SantaLabs"><use href="#santalabs-logo"></use></svg>
+            <h1>Signature Generator</h1>
+        </div>
+        <span class="version">v1.0.0</span>
+    </header>
+
     <main>
         <section>
-            <h2>Generator</h2>
+            <div class="title-row">
+                <h2>Generator</h2>
+                <button type="button" id="reset" class="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>Reset</button>
+            </div>
             <form id="form">
                 <label>Name
-                    <input name="name" type="text" value="Md Woliul Hasan" required>
+                    <span class="field"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><input name="name" type="text" value="Md Woliul Hasan" placeholder="Full name" required></span>
                 </label>
                 <label>Designation
-                    <input name="designation" type="text" value="COO" required>
+                    <span class="field"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg><input name="designation" type="text" value="COO" placeholder="Job title" required></span>
                 </label>
                 <label>Email
-                    <input name="email" type="email" value="woliul@santalabs.io" required>
+                    <span class="field"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><input name="email" type="email" value="woliul@santalabs.io" placeholder="name@company.com" required></span>
                 </label>
                 <label>LinkedIn
-                    <input name="linkedin" type="url" value="https://www.linkedin.com/in/woliul/" pattern="https?://.+"
-                        required>
+                    <span class="field"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg><input name="linkedin" type="url" value="https://www.linkedin.com/in/woliul/" placeholder="https://www.linkedin.com/in/username" pattern="https?://.+"
+                        required></span>
                 </label>
                 <label>Phone
-                    <input name="phone" type="tel" value="+8801672-448002" required>
+                    <span class="field"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><input name="phone" type="tel" value="+8801672-448002" placeholder="+8801XXX-XXXXXX" required></span>
                 </label>
                 <label>Website
-                    <input name="website" type="text" value="santalabs.io" required>
+                    <span class="field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><input name="website" type="text" value="santalabs.io" placeholder="company.com" required></span>
                 </label>
-                <button type="submit">Generate</button>
+                <button type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Generate</button>
             </form>
         </section>
 
         <section>
             <h2>Preview</h2>
-            <iframe id="preview" sandbox></iframe>
+            <iframe id="preview" sandbox="allow-same-origin"></iframe>
         </section>
     </main>
+
+    <footer>SantaLabs © <span id="year"></span> • All rights reserved</footer>
 
     <!-- The signature design. {{...}} marks the values taken from the form. -->
     <script type="text/html" id="template"><div><br></div>
 <table width="600" cellpadding="0" cellspacing="0" border="0"
     background="{{background}}"
-    style="width: 100%; max-width: 600px; height: 150px; height: min(150px, calc((100vw - 32px) * 0.25)); background-image: url('{{background}}'); background-size: cover; background-position: right center; background-repeat: no-repeat; border-radius: 10px; border-collapse: collapse; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #FFFFFF;">
+    style="width: 100%; max-width: 600px; height: 150px; height: min(150px, calc((100vw - 32px) * 0.25)); background-image: url('{{background}}'); background-size: 100% 100%; background-position: right center; background-repeat: no-repeat; border-radius: 10px; border-collapse: separate; border-spacing: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #FFFFFF;">
     <tr>
         <td valign="top" style="padding: 22px 24px; padding: min(22px, calc((100vw - 32px) * 0.03667)) min(24px, calc((100vw - 32px) * 0.04)); height: 106px; height: min(106px, calc((100vw - 32px) * 0.17667));">
             <!-- Top-Left: Name & Title -->
@@ -205,20 +369,29 @@
 <meta charset="utf-8">
 <style>
     * { box-sizing: border-box; }
+    html, body { height: 100%; }
     body { margin: 0; background: #FFFFFF; color: #1F1F1F; font: 14px/1.5 'Google Sans', Roboto, Arial, sans-serif; }
+    /* One gap (15px, shrinking with the screen width) between all the parts of the message. */
+    .page { --gap: min(15px, calc((100vw - 32px) * 0.025)); display: flex; flex-direction: column; min-height: 100%; }
+    /* Spare height goes above the message, so the toolbar and Send stay at the bottom edge. */
+    .compose { flex: 1; display: flex; flex-direction: column; }
     svg { flex: none; width: 20px; height: 20px; fill: #444746; }
     .head { height: 40px; padding: 0 16px; display: flex; align-items: center; background: #F2F6FC; color: #041E49; font-weight: 500; }
     .row { height: 40px; margin: 0 16px; display: flex; align-items: center; border-bottom: 1px solid #E3E3E3; color: #5F6368; }
-    .body { padding: 16px 16px 0; }
-    .body p { margin: 0 0 14px; }
-    .toolrow { display: flex; gap: 12px; margin: 12px 16px 0; }
+    .body { flex: 1; display: flex; flex-direction: column; padding: 16px 16px 0; }
+    .body p { margin: 0; }
+    /* The empty lines are at least 14px; spare height is shared equally between them. */
+    .body .blank { flex: 1 0 14px; }
+    .body .sign-off { margin-bottom: calc(var(--gap) - 3px); }
+    .sig > div:first-child { display: none; }
+    .toolrow { display: flex; gap: 12px; margin: var(--gap) 16px 0; }
     .tools, .history { display: flex; align-items: center; gap: 14px; height: 40px; padding: 0 16px; overflow: hidden; white-space: nowrap; border-radius: 20px; background: #F2F6FC; color: #444746; }
     .tools { flex: 1; min-width: 0; }
     .history { flex: none; }
     .aa { flex: none; display: flex; align-items: center; justify-content: center; width: 40px; height: 36px; border-radius: 8px; background: #D3E3FD; color: #041E49; font-size: 17px; }
     .tools b, .tools i, .tools u { font-size: 15px; }
     .tools .bar { width: 1px; height: 20px; background: #C7C7C7; }
-    .send { display: flex; align-items: center; gap: 16px; height: 64px; padding: 0 16px; overflow: hidden; }
+    .send { display: flex; align-items: center; gap: 16px; padding: var(--gap) 16px 20px; overflow: hidden; }
     .btn { display: flex; align-items: center; height: 36px; flex: none; border-radius: 18px; background: #0B57D0; color: #FFFFFF; font-weight: 500; }
     .btn span { padding: 0 18px 0 20px; }
     .btn em { display: flex; align-items: center; justify-content: center; width: 32px; height: 100%; border-left: 1px solid #FFFFFF55; }
@@ -226,12 +399,17 @@
 </style>
 </head>
 <body>
+<div class="page">
     <div class="head">New Message</div>
     <div class="row">Recipients</div>
     <div class="row">Subject</div>
+    <div class="compose">
     <div class="body">
         <p>Hey Folks,</p>
-        <p>Chat soon,<br>— Woliul &amp; the SantaLabs Team</p>
+        <p class="blank"></p>
+        <p><b>Happy {{month}} 👻</b></p>
+        <p class="blank"></p>
+        <p class="sign-off">Chat soon,<br>— {{name}} &amp; the SantaLabs Team</p>
     </div>
     {{signature}}
     <div class="toolrow">
@@ -260,6 +438,8 @@
         <svg viewBox="0 0 24 24"><path d="M19 5v14H5V5h14m0-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-4.86 8.86l-3 3.87L9 13.14 6 17h12l-3.86-5.14z"/></svg>
         <svg viewBox="0 0 24 24"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
     </div>
+    </div>
+</div>
 </body>
 </html></script>
 
@@ -270,7 +450,7 @@
         const mock = document.getElementById('mock').textContent;
 
         // Address of bg.svg, used by both the preview and the generated signature.
-        const BACKGROUND_URL = 'https://raw.githubusercontent.com/woliul/santalabs-brand/refs/heads/main/assets/email/bg.svg?token=GHSAT0AAAAAAERJMIJAIYFHGYSFWLSTBIUG2YPIIZA';
+        const BACKGROUND_URL = 'https://cdn.jsdelivr.net/gh/woliul/santalabsemail@main/bg.svg';
 
         function escapeHtml(text) {
             return text
@@ -280,10 +460,11 @@
                 .replace(/"/g, '&quot;');
         }
 
-        function buildSignature(background = BACKGROUND_URL) {
+        function buildSignature(background = BACKGROUND_URL, showPlaceholders = false) {
             const values = { background };
             for (const [key, value] of new FormData(form)) {
-                values[key] = value.trim();
+                const empty = value.trim() === '';
+                values[key] = empty && showPlaceholders ? form.elements.namedItem(key).placeholder : value.trim();
             }
 
             // "santalabs.io" and "https://santalabs.io/" both give the same link and text.
@@ -297,11 +478,34 @@
             return template.replace(/\{\{(\w+)\}\}/g, (match, key) => escapeHtml(values[key]));
         }
 
+        // First word of the name, skipping a leading "Md", "Mohammad", "Muhammad", "Mohammed" or "Mr".
+        function firstName(fullName) {
+            const words = fullName.trim().split(/\s+/).filter(Boolean);
+            const skipped = /^(md|mohammad|mohammed|muhammad|mr)\.?$/i;
+            return words.find(word => !skipped.test(word)) || words[0] || '';
+        }
+
         function updatePreview() {
             // The signature sits inside the Gmail window; a function avoids "$" patterns in the replacement.
-            const signature = '<div style="padding: 0 16px;">' + buildSignature() + '</div>';
-            preview.srcdoc = mock.replace('{{signature}}', () => signature);
+            const signature = '<div class="sig" style="padding: 0 16px;">' + buildSignature(BACKGROUND_URL, true) + '</div>';
+            const nameField = form.elements.namedItem('name');
+            const name = escapeHtml(nameField.value.trim() ? firstName(nameField.value) : nameField.placeholder);
+            const month = new Date().toLocaleString('en-US', { month: 'long' });
+            preview.srcdoc = mock
+                .replace('{{signature}}', () => signature)
+                .replace('{{name}}', () => name)
+                .replace('{{month}}', () => month);
         }
+
+        // The preview is never shorter than its content; beside the form it grows to the form's height.
+        function fitPreview() {
+            const page = preview.contentDocument && preview.contentDocument.querySelector('.page');
+            if (!page) return;
+            const content = [...page.children].reduce((sum, part) => sum + part.offsetHeight, 0);
+            preview.style.minHeight = content + 2 + 'px';
+        }
+        preview.addEventListener('load', fitPreview);
+        window.addEventListener('resize', fitPreview);
 
         function download(html) {
             const link = document.createElement('a');
@@ -334,11 +538,19 @@
         }
 
         form.addEventListener('input', updatePreview);
+        document.getElementById('reset').addEventListener('click', () => {
+            for (const field of form.elements) {
+                if (field.tagName === 'INPUT') field.value = '';
+            }
+            updatePreview();
+            form.elements.namedItem('name').focus();
+        });
         form.addEventListener('submit', (event) => {
             event.preventDefault();
             save(buildSignature());
         });
 
+        document.getElementById('year').textContent = new Date().getFullYear();
         updatePreview();
     </script>
 </body>
